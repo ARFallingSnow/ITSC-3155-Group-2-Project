@@ -8,7 +8,7 @@ using Pathway.Student.User.Persistence;
 
 namespace Pathway.Student.User.Api
 {
-    internal class StudentEndpoints : IEndpointModule
+    internal class StudentUserEndpoints : IEndpointModule
     {
         public static void MapEndpoints(IEndpointRouteBuilder app)
         {
