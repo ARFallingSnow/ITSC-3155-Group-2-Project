@@ -12,12 +12,12 @@ namespace Pathway.Student.User.Api
     {
         public static void MapEndpoints(IEndpointRouteBuilder app)
         {
-            var group = app.MapGroup("/api/identity").WithTags("Identity");
+            var group = app.MapGroup("/api/students").WithTags("Identity");
 
             group.MapPost("/users", async (RegisterUserCommand cmd, RegisterStudent useCase, CancellationToken ct) =>
             {
                 var user = await useCase.ExecuteAsync(cmd, ct);
-                return Results.Created($"/api/identity/users/{user.Id}", user);
+                return Results.Created($"/api/students/users/{user.Id}", user);
             });
 
             group.MapGet("/students/{userId:guid}", async (Guid userId, StudentDbContext db, CancellationToken ct) =>
