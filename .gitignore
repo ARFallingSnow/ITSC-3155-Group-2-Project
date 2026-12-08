@@ -32,7 +32,8 @@ database-docker/main/certs/
 
 # User-specific files
 *.suo
-*.user
+*.csproj.user
+*.vbproj.user
 *.sln.docstates
 
 # Build results
