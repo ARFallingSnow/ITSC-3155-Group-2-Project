@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Pathway.Student.User.Domain
+﻿namespace Pathway.Student.User.Domain
 {
     public class WorkExperience
     {
