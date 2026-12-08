@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Pathway.API/Pathway.API.csproj" />
+  <Project Path="Pathway.Shared/Pathway.Shared.csproj" />
+  <Project Path="Pathway.Student.User/Pathway.Student.User.csproj" />
+</Solution>

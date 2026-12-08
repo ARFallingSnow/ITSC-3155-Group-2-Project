@@ -2,7 +2,7 @@
 # NOTE!!! had to update file path to reflect file structure -AJR
 function Start-LocalCompose {
     param (
-        [string]$ComposeFile = "database-docker/local/compose.yaml",
+        [string]$ComposeFile = "./local/compose.yaml",
         [string]$NetworkName = "backend_net"
     )
 
