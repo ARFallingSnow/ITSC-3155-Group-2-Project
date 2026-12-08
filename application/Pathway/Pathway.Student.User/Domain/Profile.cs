@@ -2,7 +2,7 @@
 {
     public class Profile
     {
-        public int UserId { get; set; }
+        public Guid UserId { get; set; }
         public string? Major { get; set; }
         public string? DegreeLevel { get; set; }
         public DateOnly? GraduationDate { get; set; }
@@ -15,5 +15,6 @@
         public int SuggestionsPerDigest { get; set; } = 4;
 
         public User User { get; set; } = null!;
+
     }
 }

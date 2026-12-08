@@ -1,6 +1,35 @@
+using Pathway.Shared.Api;
+using Pathway.Student.User;
+
 var builder = WebApplication.CreateBuilder(args);
+
+var connectionString = builder.Configuration.GetConnectionString("PathwayDb")
+    ?? throw new InvalidOperationException("Connection string 'PathwayDb' is not configured.");
+
+builder.Services.AddOpenApi();
+builder.Services.AddProblemDetails(options =>
+{
+    options.CustomizeProblemDetails = context =>
+    {
+        context.ProblemDetails.Extensions["traceId"] = context.HttpContext.TraceIdentifier;
+    };
+});
+builder.Services.AddExceptionHandler<PostgresExceptionHandler>();
+
+// Register Service Class Library Modules
+builder.Services.AddStudentUserModule(connectionString);
 var app = builder.Build();
 
-app.MapGet("/", () => "Hello World!");
+app.UseExceptionHandler();
+
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi();
+}
+
+app.UseHttpsRedirection();
+
+// Map Vertical Slice Endpoints
+app.MapStudentUserEndpoints();
 
 app.Run();
