@@ -160,3 +160,25 @@ $RECYCLE.BIN/
 .DS_Store
 
 _NCrunch*
+
+# =========================
+# Modern .NET & ASP.NET Core Additions
+# =========================
+
+# Visual Studio 2022+ / .slnx cache & workspace state
+.vs/
+*.slnx.DotSettings.user
+
+# Local ASP.NET Core secrets & environment overrides
+appsettings.Development.json
+appsettings.*.local.json
+secrets.json
+
+# .NET 8/9/10+ build & test artifacts
+artifacts/
+coverage/
+*.coverage
+*.coveragexml
+
+# JetBrains Rider (if any teammate uses it)
+.idea/
