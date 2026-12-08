@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 
 namespace Pathway.Shared.Persistence;
+
 public static class ModelBuilderExtensions
 {
     public static void ConfigureUuidV7PrimaryKeys(this ModelBuilder modelBuilder)

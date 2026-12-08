@@ -1,3 +1,4 @@
+using Pathway.Engagement;
 using Pathway.Opportunities;
 using Pathway.Shared.Api;
 using Pathway.Student.User;
@@ -20,6 +21,7 @@ builder.Services.AddExceptionHandler<PostgresExceptionHandler>();
 // Register Service Class Library Modules
 builder.Services.AddStudentUserModule(connectionString);
 builder.Services.AddOpportunitiesModule(connectionString);
+builder.Services.AddEngagementModule(connectionString);
 
 var app = builder.Build();
 
@@ -35,5 +37,6 @@ app.UseHttpsRedirection();
 // Map Vertical Slice Endpoints
 app.MapStudentUserEndpoints();
 app.MapOpportunitiesEndpoints();
+app.MapEngagementEndpoints();
 
 app.Run();
