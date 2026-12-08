@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Pathway.Engagement.Domain
+﻿namespace Pathway.Engagement.Domain
 {
     public class CampusEvent
     {

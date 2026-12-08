@@ -1,5 +1,8 @@
 <Solution>
   <Project Path="Pathway.API/Pathway.API.csproj" />
+  <Project Path="Pathway.Credentials/Pathway.Credentials.csproj" Id="67d9390c-f139-467b-9bde-89d209bcd07a" />
+  <Project Path="Pathway.Engagement/Pathway.Engagement.csproj" Id="2308edfe-5792-4fb6-8eda-0ae238f028c9" />
+  <Project Path="Pathway.Opportunities/Pathway.Opportunities.csproj" Id="28103d0c-0442-4e57-808a-be5c165e516d" />
   <Project Path="Pathway.Shared/Pathway.Shared.csproj" />
   <Project Path="Pathway.Student.User/Pathway.Student.User.csproj" />
 </Solution>

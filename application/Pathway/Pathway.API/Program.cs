@@ -1,3 +1,4 @@
+using Pathway.Credentials;
 using Pathway.Engagement;
 using Pathway.Opportunities;
 using Pathway.Shared.Api;
@@ -22,6 +23,7 @@ builder.Services.AddExceptionHandler<PostgresExceptionHandler>();
 builder.Services.AddStudentUserModule(connectionString);
 builder.Services.AddOpportunitiesModule(connectionString);
 builder.Services.AddEngagementModule(connectionString);
+builder.Services.AddCredentialsModule(connectionString);
 
 var app = builder.Build();
 
@@ -38,5 +40,6 @@ app.UseHttpsRedirection();
 app.MapStudentUserEndpoints();
 app.MapOpportunitiesEndpoints();
 app.MapEngagementEndpoints();
+app.MapCredentialsEndpoints();
 
 app.Run();
