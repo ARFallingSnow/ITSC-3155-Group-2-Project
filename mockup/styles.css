@@ -96,11 +96,43 @@ main { padding: 32px; max-width: 1200px; width: 100%; }
 .chip.big { padding: 10px 16px; font-weight: 500; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .field { min-height: 44px; padding: 0 12px; border: 1px solid var(--field-border); border-radius: 10px; background: var(--surface); width: 100%; }
+.field.multiline { min-height: 112px; padding: 12px; resize: vertical; }
 .label { font-weight: 500; }
 .muted { color: var(--muted); }
 .body { line-height: 1.6; color: var(--ink-2); }
 .eyebrow { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
 .match { font-size: 14px; font-weight: 500; color: var(--accent); }
+.job-offer-details { display: grid; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+.job-offer-details p { display: flex; flex-wrap: wrap; gap: 8px; color: var(--ink-2); }
+.job-offer-details strong { color: var(--ink); }
+.offer-skill-fieldset { display: flex; min-width: 0; flex-direction: column; gap: 12px; margin: 0; padding: 16px; border: 1px solid var(--line); border-radius: 12px; }
+.offer-skill-fieldset legend { padding: 0 6px; }
+.offer-skill-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.offer-skill { display: flex; min-height: 42px; align-items: center; gap: 9px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); cursor: pointer; }
+.offer-skill input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); }
+.login-screen { display: grid; min-height: 100vh; place-items: center; padding: 24px; background: radial-gradient(ellipse at 82% 18%, rgba(216, 245, 106, .22), transparent 30%), linear-gradient(135deg, var(--accent-soft), var(--bg)); }
+.login-card { width: min(100%, 560px); padding: clamp(24px, 5vw, 42px); box-shadow: var(--card-shadow); }
+.login-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 30px; color: var(--ink); font-size: 20px; font-weight: 700; }
+.login-card h1 { margin-top: 8px; font-size: clamp(28px, 5vw, 38px); letter-spacing: -.04em; }
+.login-intro { margin-top: 10px; color: var(--muted); line-height: 1.55; }
+.login-form { display: flex; flex-direction: column; gap: 18px; margin-top: 24px; }
+.login-profiles { display: grid; gap: 10px; margin: 0; padding: 16px; border: 1px solid var(--line); border-radius: 12px; }
+.login-profiles legend { padding: 0 6px; }
+.login-profile-option { display: flex; align-items: flex-start; gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); cursor: pointer; }
+.login-profile-option:focus-within { outline: 3px solid #B9D94C; outline-offset: 2px; }
+.login-profile-option input { margin: 4px 0 0; accent-color: var(--accent); }
+.login-profile-copy { display: flex; flex-direction: column; gap: 4px; }
+.login-profile-copy span { color: var(--muted); font-size: 13px; line-height: 1.45; }
+.login-demo-note { padding: 12px 14px; border-radius: 10px; color: var(--accent-dark); background: var(--accent-soft); font-size: 13px; line-height: 1.5; }
+.login-submit { width: 100%; }
+.manager-notifications { display: flex; flex-direction: column; gap: 16px; padding: 20px; border: 1px solid var(--line); border-left: 4px solid var(--coral); border-radius: 14px; background: var(--surface); box-shadow: var(--card-shadow); }
+.manager-notifications-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.manager-notifications-header h2 { margin: 4px 0; font-size: 20px; }
+.manager-notification-list { display: grid; gap: 10px; }
+.manager-notification { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px; border: 1px solid var(--line); border-radius: 11px; background: var(--bg); }
+.manager-notification-copy { display: flex; flex-direction: column; gap: 5px; }
+.manager-notification-copy span, .manager-notifications-empty { color: var(--muted); font-size: 13px; }
+.manager-notification-actions { flex: none; }
 
 .row-btn { display: flex; gap: 16px; align-items: flex-start; width: 100%; text-align: left; padding: 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); cursor: pointer; }
 .row-btn:hover { border-color: var(--accent); }
@@ -494,3 +526,10 @@ main { padding: 32px; max-width: 1200px; width: 100%; }
   85%  { opacity: 1; }
   100% { opacity: 0; transform: translate3d(var(--drift), 105vh, 0) rotate(var(--spin)); }
 }
+/* Links to the standalone mockup pages + demo reset */
+a.nav { text-decoration: none; }
+@media (min-width: 761px) { a.nav { min-height: 38px; font-size: 13px; } }
+.reset-demo { margin-top: 10px; padding: 6px 8px; border: 0; background: transparent; color: #87A398; font-size: 12px; text-decoration: underline; cursor: pointer; align-self: flex-start; }
+.reset-demo:hover { color: #fff; }
+/* Company tiles use light pastel tints in both themes, so keep their initials dark */
+.company-mark, .logo { color: #173F35; }
