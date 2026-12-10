@@ -40,8 +40,8 @@ design.
 ## Screens
 
 Student: Discover (keyword, work-location, and industry filters), Applications, Skill builder, Advanced search, Search results, Internship offer, Skill course, Profile (with the Update hard skills pop-up), Calendar.
-Other views: Company profile, School home.
+Other views: Company profile (including job application notifications and the applicant message manager), School home.
 
-Try this flow: Discover → search for Great Match Inc. → open the internship → Docker shows as missing → Take course → Docker is added to your profile → Apply → the application appears under Applications and a follow-up appears on Oct 28 in the calendar.
+Try this flow: Discover → search for Great Match Inc. → open the internship → Docker shows as missing → Take course → Docker is added to your profile → Apply → switch to the company profile to review the applicant and send them a message → switch back to the student profile to view the received message.
 
-State lives in memory, so a page reload resets it.
+State lives in memory, so a page reload resets it. Demo applications and sent messages are also cleared by Reset demo data.

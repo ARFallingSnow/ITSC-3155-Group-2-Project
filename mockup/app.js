@@ -102,7 +102,7 @@ const state = {
   query: '', location: 'Any', industry: 'Any',
   jobId: 'gm', course: 'Docker',
   modal: false, skillError: '', filtersOpen: false, toast: '', day: 23, applied: [],
-  jobOffers: [], createOfferOpen: false, companyNotifications: [],
+  jobOffers: [], createOfferOpen: false, companyNotifications: [], messages: [], messageTarget: '',
   courseFrom: 'offer', notifSeen: false,
   notes: ['Career fair sign-ups close Friday.', 'Remind students to update their profiles before applying.']
 };
@@ -231,7 +231,7 @@ const screens = {
             </label>
             <label class="login-profile-option">
               <input type="radio" name="profile" value="company" required>
-              <span class="login-profile-copy"><strong>Company manager</strong><span>Great Match Inc. · Manage the company profile and job offers</span></span>
+              <span class="login-profile-copy"><strong>Company manager</strong><span>Great Match Inc. · Manage job offers, applicants, and messages</span></span>
             </label>
           </fieldset>
           <label class="stack-sm" for="login-email"><span class="label">Email</span>
@@ -473,6 +473,7 @@ const screens = {
 
   profile() {
     const applied = allJobs().filter((j) => state.applied.includes(j.id));
+    const receivedMessages = state.messages.filter((message) => message.applicantId === 'james-parsons');
     return `
     <section class="stack">
       <div class="card lg row" style="gap:24px">
@@ -493,6 +494,17 @@ const screens = {
           ? applied.map((j) => `<button class="link" data-open="${esc(j.id)}" style="align-self:flex-start">${esc(j.title)} — ${esc(j.company)}</button>`).join('')
           : '<p class="muted">No applications yet. <button class="link" data-go="home" style="min-height:0">Find an internship</button></p>'}
       </div>
+      ${receivedMessages.length ? `
+        <div class="card stack-sm">
+          <h2 style="font-size:18px">Messages from employers</h2>
+          <div class="message-history">
+            ${receivedMessages.map((message) => `
+              <article class="message-item">
+                <div class="message-item-heading"><strong>Great Match Inc. · ${esc(message.jobTitle)}</strong><span>${esc(new Date(message.sentAt).toLocaleString())}</span></div>
+                <p>${esc(message.body)}</p>
+              </article>`).join('')}
+          </div>
+        </div>` : ''}
     </section>`;
   },
 
@@ -548,6 +560,9 @@ const screens = {
 
   company() {
     const companyJobs = allJobs().filter((job) => job.company === 'Great Match Inc.');
+    const selectedMessageTarget = state.companyNotifications.some((application) => application.applicationId === state.messageTarget)
+      ? state.messageTarget
+      : state.companyNotifications[0]?.applicationId;
     return `
     <section class="stack">
       ${state.activeProfile === 'company' ? `
@@ -573,10 +588,51 @@ const screens = {
                   <div class="row manager-notification-actions">
                     <button class="btn btn-primary" type="button" data-open="${esc(notification.jobId)}">View job</button>
                     <button class="btn" type="button" data-applicant="${esc(notification.applicantId)}">View applicant</button>
+                    <button class="btn" type="button" data-message-target-app="${esc(notification.applicationId)}">Message applicant</button>
                   </div>
                 </article>`).join('')}
             </div>`
             : '<p class="manager-notifications-empty">You’re all caught up. There are no new applications.</p>'}
+        </section>` : ''}
+      ${state.activeProfile === 'company' ? `
+        <section id="message-manager" class="message-manager" aria-labelledby="message-manager-title">
+          <div class="manager-notifications-header">
+            <div>
+              <p class="section-eyebrow">Company workspace</p>
+              <h2 id="message-manager-title">Message manager</h2>
+              <p class="muted">Contact applicants directly about the jobs they applied for.</p>
+            </div>
+            <span class="chip">${state.companyNotifications.length} application${state.companyNotifications.length === 1 ? '' : 's'}</span>
+          </div>
+          ${state.companyNotifications.length ? `
+            <form class="message-compose" data-submit="sendMessage">
+              <label class="stack-sm" for="message-recipient">
+                <span class="label">Applicant and job</span>
+                <select class="field" id="message-recipient" name="application" required>
+                  ${state.companyNotifications.map((application) => `
+                    <option value="${esc(application.applicationId)}"${application.applicationId === selectedMessageTarget ? ' selected' : ''}>
+                      ${esc(application.applicantName)} · ${esc(application.jobTitle)}
+                    </option>`).join('')}
+                </select>
+              </label>
+              <label class="stack-sm" for="message-body">
+                <span class="label">Message</span>
+                <textarea class="field multiline" id="message-body" name="message" maxlength="1000" required placeholder="Write a message to this applicant…"></textarea>
+              </label>
+              <div class="row"><button class="btn btn-primary" type="submit">Send message</button></div>
+            </form>` : '<p class="manager-notifications-empty">Applicants will appear here after they apply to one of your jobs.</p>'}
+          <div class="stack-sm">
+            <h3 class="label">Sent messages</h3>
+            ${state.messages.length
+              ? `<div class="message-history">
+                ${state.messages.map((message) => `
+                  <article class="message-item">
+                    <div class="message-item-heading"><strong>To ${esc(message.applicantName)} · ${esc(message.jobTitle)}</strong><span>${esc(new Date(message.sentAt).toLocaleString())}</span></div>
+                    <p>${esc(message.body)}</p>
+                  </article>`).join('')}
+              </div>`
+              : '<p class="manager-notifications-empty">Messages you send will appear here.</p>'}
+          </div>
         </section>` : ''}
       <div class="card lg row" style="gap:24px">
         <span class="avatar" style="width:96px;height:96px;background:#D6F2E2;color:#173F35;font-size:28px">GM</span>
@@ -802,7 +858,7 @@ const actions = {
       screen: state.activeProfile === 'company' ? 'company' : 'home',
       hard: [...HardSkillsRepository.DEFAULT_SKILLS], query: '', location: 'Any', industry: 'Any',
       jobId: 'gm', course: 'Docker', modal: false, skillError: '', filtersOpen: false, day: 23, applied: [],
-      jobOffers: [], createOfferOpen: false, companyNotifications: [],
+      jobOffers: [], createOfferOpen: false, companyNotifications: [], messages: [], messageTarget: '',
       courseFrom: 'offer', notifSeen: false,
       notes: ['Career fair sign-ups close Friday.', 'Remind students to update their profiles before applying.']
     });
@@ -818,6 +874,7 @@ const actions = {
     if (!state.applied.includes(j.id)) {
       const companyNotification = j.company === 'Great Match Inc.'
         ? [{
+            applicationId: `james-parsons:${j.id}`,
             applicantId: 'james-parsons',
             applicantName: 'James Parsons',
             jobId: j.id,
@@ -851,7 +908,7 @@ const actions = {
 };
 
 document.addEventListener('click', (e) => {
-  const el = e.target.closest('[data-go],[data-open],[data-applicant],[data-course],[data-day],[data-remove],[data-action],[data-location]');
+  const el = e.target.closest('[data-go],[data-open],[data-applicant],[data-message-target-app],[data-course],[data-day],[data-remove],[data-action],[data-location]');
   if (!el) return;
   // clicking inside the modal card shouldn't close it via the overlay
   if (el.classList.contains('overlay') && e.target !== el) return;
@@ -862,6 +919,10 @@ document.addEventListener('click', (e) => {
     window.scrollTo(0, 0);
   }
   else if (d.applicant) { set({ screen: 'applicant', notifSeen: true, toast: '' }); window.scrollTo(0, 0); }
+  else if (d.messageTargetApp) {
+    set({ messageTarget: d.messageTargetApp, toast: '' });
+    document.getElementById('message-manager')?.scrollIntoView({ behavior: 'smooth' });
+  }
   else if (d.course) { set({ screen: 'course', course: d.course, courseFrom: state.screen === 'skills' ? 'skills' : 'offer', toast: '' }); window.scrollTo(0, 0); }
   else if (d.day) set({ day: Number(d.day) });
   else if (d.location) set({ location: d.location });
@@ -884,6 +945,9 @@ document.addEventListener('input', (e) => {
 });
 
 document.addEventListener('change', (e) => {
+  const messageRecipient = e.target.closest('[name="application"]');
+  if (messageRecipient) state.messageTarget = messageRecipient.value;
+
   const selector = e.target.closest('[data-offer-template]');
   if (!selector) return;
 
@@ -966,6 +1030,36 @@ document.addEventListener('submit', (e) => {
       jobOffers: state.jobOffers.concat(offer),
       createOfferOpen: false,
       toast: `${title} has been published.`
+    });
+  }
+  if (kind === 'sendMessage') {
+    if (state.activeProfile !== 'company') {
+      set({ toast: 'Only company managers can message applicants.' });
+      return;
+    }
+    const formData = new FormData(form);
+    const applicationId = String(formData.get('application') || '');
+    const application = state.companyNotifications.find((item) => item.applicationId === applicationId);
+    const body = String(formData.get('message') || '').trim();
+    if (!application) {
+      set({ toast: 'Select an applicant who has applied to one of your jobs.' });
+      return;
+    }
+    if (!body) {
+      set({ toast: 'Please write a message before sending.' });
+      return;
+    }
+    set({
+      messages: [{
+        applicantId: application.applicantId,
+        applicantName: application.applicantName,
+        jobId: application.jobId,
+        jobTitle: application.jobTitle,
+        body,
+        sentAt: new Date().toISOString()
+      }, ...state.messages],
+      messageTarget: applicationId,
+      toast: `Message sent to ${application.applicantName}.`
     });
   }
   if (kind === 'addSkill') {

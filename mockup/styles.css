@@ -133,6 +133,14 @@ main { padding: 32px; max-width: 1200px; width: 100%; }
 .manager-notification-copy { display: flex; flex-direction: column; gap: 5px; }
 .manager-notification-copy span, .manager-notifications-empty { color: var(--muted); font-size: 13px; }
 .manager-notification-actions { flex: none; }
+.message-manager { display: flex; flex-direction: column; gap: 18px; padding: 20px; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 14px; background: var(--surface); box-shadow: var(--card-shadow); }
+.message-manager h2 { margin: 4px 0; font-size: 20px; }
+.message-compose { display: grid; max-width: 760px; gap: 16px; }
+.message-history { display: grid; gap: 10px; }
+.message-item { display: grid; gap: 8px; padding: 14px; border: 1px solid var(--line); border-radius: 11px; background: var(--bg); }
+.message-item-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; }
+.message-item-heading span { color: var(--muted); font-size: 12px; }
+.message-item p { color: var(--ink-2); line-height: 1.55; overflow-wrap: anywhere; white-space: pre-wrap; }
 
 .row-btn { display: flex; gap: 16px; align-items: flex-start; width: 100%; text-align: left; padding: 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); cursor: pointer; }
 .row-btn:hover { border-color: var(--accent); }
